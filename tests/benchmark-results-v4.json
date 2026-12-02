@@ -1,0 +1,61 @@
+{
+  "environment": "Node VM, inert Canvas; 844x390 viewport, DPR3, 120 Hz callback schedule. JS timings include instrumented draw-command dispatch; GPU and thermals are not measured.",
+  "before": {
+    "idle": {
+      "elapsedMs": 2658.69,
+      "frames": 120,
+      "paths": 0,
+      "pathCpuMs": 0,
+      "canvasPaths": 1117463,
+      "renderPixels": 879136,
+      "simulationTime": 0
+    },
+    "active": {
+      "elapsedMs": 2188.85,
+      "frames": 120,
+      "paths": 0,
+      "pathCpuMs": 0,
+      "canvasPaths": 1110480,
+      "renderPixels": 879136,
+      "simulationTime": 2
+    },
+    "blocked": {
+      "elapsedMs": 15987.58,
+      "frames": 0,
+      "paths": 240,
+      "pathCpuMs": 15958.73,
+      "canvasPaths": 0,
+      "renderPixels": 879136,
+      "simulationTime": 1
+    }
+  },
+  "after": {
+    "idle": {
+      "elapsedMs": 5.76,
+      "frames": 1,
+      "paths": 0,
+      "pathCpuMs": 0,
+      "canvasPaths": 491,
+      "renderPixels": 343620,
+      "simulationTime": 0
+    },
+    "active": {
+      "elapsedMs": 36.47,
+      "frames": 30,
+      "paths": 0,
+      "pathCpuMs": 0,
+      "canvasPaths": 2400,
+      "renderPixels": 343620,
+      "simulationTime": 2
+    },
+    "blocked": {
+      "elapsedMs": 51.28,
+      "frames": 0,
+      "paths": 24,
+      "pathCpuMs": 37.98,
+      "canvasPaths": 0,
+      "renderPixels": 343620,
+      "simulationTime": 1
+    }
+  }
+}

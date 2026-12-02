@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#191a18"><meta name="description" content="红色警戒 · 钢铁前线。经典等距视角、即时战略、基地建设与电脑遭遇战。">
+  <title>红色警戒 · 钢铁前线</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238e2526'/%3E%3Cpath d='m32 7 6 18h19L42 36l6 19-16-12-16 12 6-19L7 25h19z' fill='%23e8d7a2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><div class="emblem">★</div><div><strong>红色警戒<span>钢铁前线</span></strong><small>RED ALERT · IRON FRONT</small></div></div>
+    <div class="op-label"><span class="live-dot"></span>遭遇战 <i>/</i> 焦土边境 <span class="op-tag">1 HUMAN · 2 AI</span></div>
+    <nav><span id="clock">00:00</span><button id="performanceBtn" class="top-button performance-button" aria-label="画质与耗电设置">省电 30</button><button id="techBtn" class="top-button" title="查看完整科技树">科技树</button><button id="landscapeBtn" class="top-button landscape-button" title="切换横屏模式" aria-label="切换横屏模式">▭ <b>横屏</b></button><button id="soundBtn" class="icon-btn" title="切换音效" aria-label="切换音效">♫</button><button id="helpBtn" class="icon-btn" title="操作指南" aria-label="操作指南">?</button><button id="pauseBtn" class="top-button"><span>Ⅱ</span> <b>菜单</b></button><button id="fullBtn" class="icon-btn" title="全屏" aria-label="全屏">⛶</button></nav>
+  </header>
+  <main>
+    <section id="battlefield" aria-label="即时战略战场">
+      <canvas id="game" tabindex="0" aria-label="战场：选择单位后右键移动，拖动框选，滚轮缩放"></canvas>
+      <div class="map-heading"><div class="eyebrow"><span></span> OPERATION 01 <i>47° 36′ N / 38° 12′ E</i></div><h1>焦土边境<span>SCORCHED FRONTIER</span></h1><p>苏维埃远征军 <em>／</em> 东部战区</p></div>
+      <div class="mission-bar"><span class="target-icon">⌖</span><div><small>主要目标</small><b>摧毁所有敌方基地</b></div><span id="enemyCount">0 / 2</span></div>
+      <div class="weather"><span>☀</span> 18°C <i>东北风 · 3 级</i></div>
+      <div id="events" aria-live="polite"></div>
+      <div id="commandHint" class="command-hint" hidden></div>
+      <button id="cancelActionBtn" class="cancel-action" hidden>取消指令 ×</button>
+      <div id="superWeapons" class="super-weapons" aria-label="超级武器"></div>
+      <div id="unitReady" class="unit-ready" hidden><span class="ready-emblem">⚒</span><div><strong id="readyName">新单位已就绪</strong><small id="readyDetail">集合点待命</small></div><button id="locateNewBtn">定位并选中</button><button id="dismissReady" aria-label="关闭单位就绪提示">×</button></div>
+      <div class="selection-tools" aria-label="部队选择工具"><button id="deployBtn" class="deploy-button" title="部署基地车、步兵或卸载乘员 D"><span>◇</span><b id="deployLabel">部署</b></button><button id="boxSelectBtn" aria-pressed="false" title="拖动框选多个单位"><span>▧</span>框选</button><button id="multiSelectBtn" aria-pressed="false" title="开启后逐个点选，加入同一编队"><span>＋</span>多选</button><button id="selectArmyBtn" title="选中全部己方战斗单位"><span>♟</span>全军</button><button id="clearSelectionBtn" title="取消所有选中单位">清空</button><button id="findEngineerBtn" title="定位并选中工程师"><span>⚒</span>工程师 <b id="engineerCount">0</b></button><span id="selectedTotal">已选 1</span></div>
+      <div class="map-controls"><button id="zoomOut" title="缩小" aria-label="缩小">−</button><span id="zoomLabel">100%</span><button id="zoomIn" title="放大" aria-label="放大">＋</button><button id="homeBtn" title="返回基地 H" aria-label="返回基地">⌂</button></div>
+      <div class="battle-coordinates"><span class="live-dot"></span><span id="coords">SECTOR E–07</span><b>战术链路在线</b></div>
+      <div id="briefing" class="briefing">
+        <div class="brief-top"><span class="eyebrow">最高指挥部 · 加密电报</span><span class="brief-num">№ 001</span></div>
+        <h2>从一辆基地车开始。</h2><p>展开基地车，建设电厂、矿场与兵营。<br class="desktop-br">发展科技，建立陆海空部队，击败两名电脑对手。</p>
+        <div class="match-options"><label>选择国家<select id="countrySelect"><optgroup label="苏军"><option value="Russians">苏联 · 磁能坦克</option><option value="Arabs">伊拉克 · 辐射工兵</option><option value="Confederation">古巴 · 恐怖分子</option><option value="Africans">利比亚 · 自爆卡车</option></optgroup><optgroup label="盟军"><option value="Americans">美国 · 伞兵</option><option value="British">英国 · 狙击手</option><option value="French">法国 · 巨炮</option><option value="Germans">德国 · 坦克杀手</option><option value="Alliance">韩国 · 黑鹰战机</option></optgroup></select></label><label>游戏速度<select id="speedSelect"><option value="1">标准 ×1</option><option value="2" selected>快速 ×2</option><option value="3">极速 ×3</option></select></label></div>
+        <div class="opponents"><span><i class="team gold"></i>你 · 远征军</span><span><i class="team red"></i>北方军团 AI</span><span><i class="team blue"></i>铁幕卫队 AI</span></div>
+        <div class="brief-settings"><span>作战难度</span><div id="difficulty"><button data-level="easy">休闲</button><button data-level="normal" class="active">标准</button><button data-level="hard">老兵</button></div></div>
+        <button id="startBtn" class="primary">开始遭遇战 <span>RED ALERT 2　↗</span></button>
+        <button id="continueBtn" class="continue" hidden>↻ 继续上次作战</button>
+        <div class="brief-foot"><span>单人离线模拟 · 无需注册</span><button id="briefHelp">查看操作指南 ↗</button></div>
+      </div>
+      <div id="result" class="result" hidden></div>
+    </section>
+    <aside class="sidebar">
+      <div class="command-title"><span class="mini-star">★</span><div><span id="commandName">苏军指挥部</span><small id="commandEnglish">SOVIET COMMAND</small></div><span class="signal">▂▄▆</span></div>
+      <section class="resources"><div class="resource-label"><span>可用资金</span><small>CREDITS</small><span id="income">+0 / MIN</span></div><div class="money"><span>₽</span><b id="credits">10,000</b><i id="resourceFlash"></i></div><div class="power-label"><span><i>ϟ</i> 电力供应</span><b id="powerText">170 / 300</b></div><div class="power-track"><div id="powerFill"></div></div></section>
+      <section class="radar-section"><div class="section-title"><span><i class="live-dot"></i>战术雷达</span><small>TACTICAL RADAR</small></div><div class="radar-wrap"><canvas id="minimap" width="448" height="264" aria-label="战术地图，点击移动视野"></canvas><div class="radar-cross horizontal"></div><div class="radar-cross vertical"></div><span class="radar-corner tl"></span><span class="radar-corner tr"></span><span class="radar-corner bl"></span><span class="radar-corner br"></span><span class="radar-scale">1 : 2500</span></div><div class="radar-key"><span><i class="team gold"></i>己方</span><span><i class="team red"></i>敌军</span><span><i class="team blue"></i>敌军</span><span id="unitCount">单位 0 / 80</span></div></section>
+      <section class="production"><div class="section-title"><span>生产与建造</span><small>PRODUCTION</small></div><div class="tabs"><button data-tab="buildings" class="active">建筑</button><button data-tab="defenses">防御</button><button data-tab="infantry">步兵</button><button data-tab="vehicles">载具</button></div><div class="catalog-meta"><span id="catalogCount">科技解锁</span><select id="vehicleFilter" aria-label="载具分类" hidden><option value="all">全部载具</option><option value="land">陆军</option><option value="air">空军</option><option value="naval">海军</option></select></div><div id="buildGrid" class="build-grid"></div><div id="queuePanel" class="queue-panel"><div class="queue-empty"><span>＋</span> 选择项目开始生产</div></div></section>
+      <section class="selection-panel"><div class="section-title"><span>作战单位</span><small id="selectionCount">UNIT CONTROL</small></div><div id="selectionInfo"><div class="no-selection">选择单位以发布指令</div></div><div class="action-grid"><button id="attackBtn" title="攻击移动 A"><span>⌖</span><b>进攻</b><kbd>A</kbd></button><button id="stopBtn" title="停止 S"><span>■</span><b>停止</b><kbd>S</kbd></button><button id="repairBtn" title="修理选中建筑"><span>⚒</span><b>修理</b></button><button id="sellBtn" title="出售选中建筑"><span>＄</span><b>出售</b></button></div></section>
+      <div class="sidebar-foot"><span class="live-dot"></span><span id="saveStatus">原版科技 · 单人遭遇战</span><span>V.2.1</span></div>
+    </aside>
+  </main>
+  <footer class="bottom-bar"><div><span class="status-square"></span><strong id="statusText">等待指挥官部署</strong></div><div class="control-legend"><span><kbd>左键</kbd>选择 / 框选</span><span><kbd>右键</kbd>移动 / 攻击</span><span><kbd>滚轮</kbd>缩放</span><span><kbd>H</kbd>基地</span></div><span class="footer-end">EST. 2000 <i>◆</i> COMMAND & CONQUER</span></footer>
+</div>
+<div id="orientationPrompt" class="orientation-prompt" hidden><div class="rotate-phone"><span>★</span></div><div class="eyebrow">LANDSCAPE COMMAND</div><h2>横屏，展开你的战场。</h2><p>将手机横过来，获得更宽的视野。<br>也可以直接开启横屏模式，无需关闭屏幕旋转锁定。</p><button id="enterLandscapeBtn" class="primary">进入横屏模式 <span>ROTATE & PLAY　↗</span></button><small>手机支持多选、手指框选与双指缩放</small></div>
+<div id="tooltip" class="tooltip" hidden></div>
+<div id="modal" class="modal-backdrop" hidden><section class="modal"><button id="modalClose" class="modal-close" aria-label="关闭">×</button><div id="modalBody"></div></section></div>
+<script src="ra2-data.js?v=4"></script><script src="game.js?v=4"></script>
+</body>
+</html>
