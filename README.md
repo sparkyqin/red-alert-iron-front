@@ -1,10 +1,16 @@
 # 红色警戒 · 钢铁前线
 
-[在线游玩，无需登录](https://red-alert-iron-front-nov14.briskcormorant4.chatgpt.site/)
+[GitHub Pages 在线游玩，无需登录](https://sparkyqin.github.io/red-alert-iron-front/) · [备用站点](https://red-alert-iron-front-nov14.briskcormorant4.chatgpt.site/)
 
 此仓库保存已发布 V2.1 的完整游戏源码、美术资源、42 项检查及说明文档。直接静态托管 `dist/` 即可运行。
 
 一个基于《红色警戒 2》原版遭遇战设计的独立网页版 RTS。单个人类玩家与两名相互敌对的 NPC 对战，公开链接无需登录。采用自绘及生成的等距美术，不包含原版游戏引擎、提取的素材或音轨。
+
+## GitHub Pages 发布
+
+正式地址：<https://sparkyqin.github.io/red-alert-iron-front/>。
+
+Pages 从 `gh-pages` 分支的根目录发布，已启用 HTTPS。`main` 保存完整源码和测试；`gh-pages` 保存 `dist/` 内的静态游戏文件及 `.nojekyll`。后续更新游戏时，需要将 `dist/` 的内容同步到 `gh-pages` 根目录；只更新 `main` 不会改变当前线上版本。
 
 ## 游玩
 
